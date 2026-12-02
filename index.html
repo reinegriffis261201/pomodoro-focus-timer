@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pomodoro Focus Timer — 25-minute focus sessions, short and long breaks, session tracking and a task list. No account, no API key.">
+  <title>Pomodoro Focus Timer — Work in 25-minute sprints</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">🍅 Focus · No account needed</span>
+      <h1>Pomodoro <span>Focus Timer</span></h1>
+      <p>Work in focused 25-minute sprints, rest for 5, and take a longer break after every 4 sprints. Pick a task, start the timer, and let the ring do the counting. <br><em>Đồng hồ Pomodoro — tập trung 25 phút, nghỉ 5 phút, nghỉ dài sau mỗi 4 phiên.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statToday">0</b><span>focus sessions today</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>total sessions</span></div>
+        <div class="stat"><b id="statStreak">0</b><span>current cycle (of 4)</span></div>
+        <div class="stat"><b id="statMinutes">0 min</b><span>focused today</span></div>
+      </div>
+    </header>
+
+    <main class="timer-card">
+      <div class="mode-tabs" role="group" aria-label="Timer mode">
+        <button class="mode-btn active" type="button" data-mode="focus">🍅 Focus</button>
+        <button class="mode-btn" type="button" data-mode="short">☕ Short break</button>
+        <button class="mode-btn" type="button" data-mode="long">🌿 Long break</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+          <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="100"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="time" id="timeDisplay" aria-live="off">25:00</div>
+          <div class="mode-label" id="modeLabel">Focus — stay on task</div>
+        </div>
+      </div>
+
+      <div class="dots" id="cycleDots" aria-label="Sessions completed in this cycle"></div>
+
+      <div class="controls">
+        <button class="btn primary" id="startPauseBtn" type="button">▶ Start</button>
+        <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+        <button class="btn" id="skipBtn" type="button">⏭ Skip</button>
+      </div>
+
+      <label class="task-label" for="taskInput">What are you working on?</label>
+      <input type="text" id="taskInput" placeholder="e.g. Finish the report… / Đang làm gì…" maxlength="120" autocomplete="off">
+      <p class="current-task" id="currentTask"></p>
+
+      <details class="settings">
+        <summary>⚙️ Durations &amp; sound</summary>
+        <div class="settings-grid">
+          <label>Focus (min) <input type="number" id="focusLen" min="1" max="120" value="25"></label>
+          <label>Short break (min) <input type="number" id="shortLen" min="1" max="60" value="5"></label>
+          <label>Long break (min) <input type="number" id="longLen" min="1" max="90" value="15"></label>
+          <label class="check"><input type="checkbox" id="soundOn" checked> Sound when a session ends</label>
+          <label class="check"><input type="checkbox" id="autoStart" checked> Auto-start the next session</label>
+        </div>
+        <button class="btn small" id="applySettings" type="button">Apply durations</button>
+      </details>
+    </main>
+
+    <section class="tasks">
+      <h2>✅ Today's task list</h2>
+      <form id="taskForm">
+        <input type="text" id="newTask" placeholder="Add a task and press Enter…" maxlength="120" autocomplete="off" aria-label="Add a task">
+        <button class="btn small" type="submit">Add</button>
+      </form>
+      <ul id="taskList"></ul>
+      <p class="hint">Tasks and session counts are saved in your browser (localStorage) — nothing leaves your device.</p>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Focus 25 min</b> — one task, no distractions.</li>
+        <li><b>Short break 5 min</b> — stretch, water, look away from the screen.</li>
+        <li>After <b>4 focus sessions</b>, take a <b>long break of 15 min</b>.</li>
+        <li>Repeat. Your counts reset each day; totals keep growing.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Built as a static site — open <code>index.html</code> or serve the folder with any static host. No build step, no server, no passwords, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
